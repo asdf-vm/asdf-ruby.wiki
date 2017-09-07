@@ -10,4 +10,5 @@ Before `asdf install ruby x.x.x`, run the following:
 
 ```bash
 $ sudo apt install build-essential
+$ sudo apt-get install zlib1g-dev
 ```
