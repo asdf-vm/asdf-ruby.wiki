@@ -4,13 +4,13 @@ Welcome to the asdf-ruby wiki!
 
 ### Linux Mint
 
-Mint does not come with all of the required build tools out of the box. `build-essential` is a meta-package that installs all of the required build packages.
+Mint does not come with all of the required build tools out of the box. `build-essential` is a meta-package that installs all of the required build packages. The rest of the packages are Ruby dependencies.
 
 Before `asdf install ruby x.x.x`, run the following:
 
 ```bash
 $ sudo apt install build-essential
-$ sudo apt-get install zlib1g-dev
+$ sudo apt install zlib1g-dev libssl-dev libreadline-dev libgdbm-dev
 ```
 
 If you installed ruby before installing the prerequisites, make sure you uninstall and reinstall.
