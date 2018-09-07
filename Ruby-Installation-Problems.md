@@ -18,3 +18,15 @@ GCC 7.3.1 builds Ruby 2.3.3 successfully, so there is no need to install or use 
 ```
 PKG_CONFIG_PATH=/usr/lib/openssl-1.0/pkgconfig RUBY_EXTRA_CONFIGURE_OPTIONS="--with-openssl-dir=/usr/lib/openssl-1.0" asdf install ruby 2.3.3
 ```
+
+## Installing Ruby 2.3.x on Ubuntu
+
+Similar to the above, I was getting build errors on Ubuntu 18.04:
+
+```
+The Ruby openssl extension was not compiled.
+ERROR: Ruby install aborted due to missing extensions
+Try running `apt-get install -y libssl-dev` to fetch missing dependencies.
+```
+
+Running `apt install libssl1.0-dev` removed the libssl-dev package, and `asdf install ruby 2.3.3` was able to build successfully.
