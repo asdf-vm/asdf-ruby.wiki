@@ -1,5 +1,14 @@
 # Ruby Installation Issues
 
+## Problems installing ruby 3.0.7 in MacOS Sequoia 15
+
+You need this patch, which was created by a Ruby Core team member, specifically to reduce the number of error in the Ruby 3.0.7 build, so the build will succeed:
+
+```
+curl -s https://github.com/ruby/ruby/commit/1dfe75b0beb7171b8154ff0856d5149be0207724.patch -o ruby-3-0-7-arm64.patch
+RUBY_APPLY_PATCHES=ruby-3-0-7-arm64.patch ASDF_RUBY_BUILD_VERSION=master asdf install ruby 3.0.7
+```
+
 ## Problems installing ruby 2.3.x in arch linux
 
 I've been trying to use `asdf` to manage my rubies on arch linux for some time and I couldn't because the installation failed no matter what I tried. After some research I managed to get it working by installing `gcc5` and `openssl-1.0` on Arch Linux and then using using:
